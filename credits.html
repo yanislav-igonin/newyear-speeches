@@ -272,6 +272,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .yt { display: block; padding: 16px 20px; border-radius: 8px; background: var(--act); color: #fff; text-decoration: none; transition: filter .15s; }
 .yt b { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 800; line-height: 1.2; }
 .yt b::before { content: ''; flex: none; border-left: 15px solid currentColor; border-block: 9px solid transparent; }
+.yt.read b::before { display: none; } .yt.read span { margin-left: 0 !important; }
 .yt span { display: block; margin: 4px 0 0 27px; font-size: 14px; }
 @media (hover: hover) and (pointer: fine) { .yt:hover { filter: brightness(1.35); } .quote:hover { background: #e8e8ec; } }
 .gist { margin: 26px 0 6px; font-size: 23px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
@@ -398,7 +399,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
     <tbody id="cr"></tbody>
   </table>
 </main>
-<script src="data.js?v=1798810014"></script>
+<script src="data.js?v=1798812614"></script>
 <script>
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   document.getElementById('cr').innerHTML = window.DATA.rows.slice().sort((a, b) => a.country.localeCompare(b.country, 'ru')).map((r) => {

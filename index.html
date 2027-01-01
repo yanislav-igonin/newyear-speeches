@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>Новогодние сказки 2027: что лидеры рассказали народу</title>
-<meta name="description" content="Новогодние обращения лидеров 62 стран и территорий на 2027 год: кто чем хвастался, что обещал и о чем промолчал. Карта, таблица тем, цитаты и ссылки на YouTube.">
+<meta name="description" content="Новогодние обращения лидеров 76 стран и территорий на 2027 год: кто чем хвастался, что обещал и о чем промолчал. Карта, таблица тем, цитаты и ссылки на источники.">
 <link rel="canonical" href="https://speeches.h0b0.dev/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://speeches.h0b0.dev/">
 <meta property="og:title" content="Новогодние сказки 2027: что лидеры рассказали народу">
-<meta property="og:description" content="Новогодние обращения лидеров 62 стран и территорий на 2027 год: кто чем хвастался, что обещал и о чем промолчал. Карта, таблица тем, цитаты и ссылки на YouTube.">
+<meta property="og:description" content="Новогодние обращения лидеров 76 стран и территорий на 2027 год: кто чем хвастался, что обещал и о чем промолчал. Карта, таблица тем, цитаты и ссылки на источники.">
 <meta property="og:image" content="https://speeches.h0b0.dev/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
@@ -272,6 +272,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .yt { display: block; padding: 16px 20px; border-radius: 8px; background: var(--act); color: #fff; text-decoration: none; transition: filter .15s; }
 .yt b { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 800; line-height: 1.2; }
 .yt b::before { content: ''; flex: none; border-left: 15px solid currentColor; border-block: 9px solid transparent; }
+.yt.read b::before { display: none; } .yt.read span { margin-left: 0 !important; }
 .yt span { display: block; margin: 4px 0 0 27px; font-size: 14px; }
 @media (hover: hover) and (pointer: fine) { .yt:hover { filter: brightness(1.35); } .quote:hover { background: #e8e8ec; } }
 .gist { margin: 26px 0 6px; font-size: 23px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
@@ -376,7 +377,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 <header class="top">
   <div class="brand">
     <h1>Новогодние сказки</h1>
-    <p>Что лидеры рассказали народу под 2027 год<span class="long">: 62 страны и территории</span></p>
+    <p>Что лидеры рассказали народу под 2027 год<span class="long">: 76 стран и территорий</span></p>
   </div>
   <div class="find">
     <label class="field"><span>Поиск по стране или лидеру</span><input id="q" type="search" placeholder="Кения, Макрон, Си..." autocomplete="off" spellcheck="false"></label>
@@ -405,7 +406,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
         <li><i class="lg s2"></i>2 - заметный блок</li>
         <li><i class="lg s3"></i>3 - главная тема</li>
       </ul>
-      <p class="ai">Чем больше лицо и темнее бордовый обод, тем больше в речи про эту тему. Страны потемнее есть на сайте. Серая точка - настоящее место страны, линия ведет к лицу, если его сдвинули, чтобы лица не слиплись. Оценки ставила нейросеть по расшифровкам речей, она может ошибаться. <a href="credits.html">Авторы фото</a></p>
+      <p class="ai">Чем больше лицо и темнее бордовый обод, тем больше в речи про эту тему. Страны потемнее есть на сайте. Серая точка - настоящее место страны, линия ведет к лицу, если его сдвинули, чтобы лица не слиплись. Оценки ставила нейросеть по расшифровкам и текстам речей, она может ошибаться. <a href="credits.html">Авторы фото</a></p>
     </div>
     <div class="zoom" aria-label="Масштаб карты">
       <button type="button" data-zoom="in">Ближе</button>
@@ -422,7 +423,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
         <button type="button" data-sort="asc">Сначала тихие</button>
         <button type="button" data-sort="country">По алфавиту</button>
       </div>
-      <p class="ai">Оценки от 0 до 3 ставила нейросеть по расшифровкам речей. Серая точка на карте - настоящее место страны, линия ведет к сдвинутому лицу. <a href="credits.html">Авторы фото</a></p>
+      <p class="ai">Оценки от 0 до 3 ставила нейросеть по расшифровкам и текстам речей. Серая точка на карте - настоящее место страны, линия ведет к сдвинутому лицу. <a href="credits.html">Авторы фото</a></p>
     </div>
     <ol id="rows" class="rows"></ol>
   </aside>
@@ -434,7 +435,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
       <ul class="cellkey" aria-label="Цвет клетки">
         <li><i class="c0">0</i>нет</li><li><i class="c1">1</i>упоминание</li><li><i class="c2">2</i>заметный блок</li><li><i class="c3">3</i>главная тема</li>
       </ul>
-      <p class="ai">Оценки ставила нейросеть по расшифровкам речей. <a href="credits.html">Авторы фото</a></p>
+      <p class="ai">Оценки ставила нейросеть по расшифровкам и текстам речей. <a href="credits.html">Авторы фото</a></p>
     </div>
     <table id="hm" class="hm"><thead><tr id="hmhead"></tr></thead><tbody id="hmbody"></tbody></table>
     </div>
@@ -444,8 +445,8 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 <dialog id="card" class="card" aria-labelledby="cardtitle"></dialog>
 <div id="flight" class="flight" aria-hidden="true"></div>
 
-<script defer src="data.js?v=1798810014"></script>
+<script defer src="data.js?v=1798812614"></script>
 <script defer src="geo/countries.js"></script>
-<script defer src="app.js?v=1798810014"></script>
+<script defer src="app.js?v=1798812614"></script>
 </body>
 </html>

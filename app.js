@@ -54,7 +54,7 @@ function nat(lon, lat) {
 }
 const S = 500 / (0.8707 * Math.PI), TOP = nat(0, 84)[1], MW = 1000, MH = (TOP - nat(0, -58)[1]) * S;
 const P = (lon, lat) => { const [x, y] = nat(lon, Math.max(-58, lat)); return [500 + x * S, (TOP - y) * S]; };
-const A3 = { azerbaijan: 'AZE', armenia: 'ARM', belarus: 'BLR', georgia: 'GEO', kazakhstan: 'KAZ', kyrgyzstan: 'KGZ', latvia: 'LVA', lithuania: 'LTU', moldova: 'MDA', russia: 'RUS', uzbekistan: 'UZB', ukraine: 'UKR', bulgaria: 'BGR', uk: 'GBR', hungary: 'HUN', germany: 'DEU', greece: 'GRC', denmark: 'DNK', italy: 'ITA', norway: 'NOR', poland: 'POL', slovakia: 'SVK', slovenia: 'SVN', turkey: 'TUR', france: 'FRA', montenegro: 'MNE', australia: 'AUS', china: 'CHN', malaysia: 'MYS', thailand: 'THA', taiwan: 'TWN', fiji: 'FJI', 'south-korea': 'KOR', bolivia: 'BOL', venezuela: 'VEN', guyana: 'GUY', colombia: 'COL', cuba: 'CUB', mexico: 'MEX', nicaragua: 'NIC', chile: 'CHL', algeria: 'DZA', benin: 'BEN', 'burkina-faso': 'BFA', gabon: 'GAB', gambia: 'GMB', guinea: 'GIN', cameroon: 'CMR', kenya: 'KEN', mali: 'MLI', namibia: 'NAM', congo: 'COG', senegal: 'SEN', 'sierra-leone': 'SLE', tanzania: 'TZA', togo: 'TGO', tunisia: 'TUN', uganda: 'UGA', chad: 'TCD', 'south-africa': 'ZAF', 'south-sudan': 'SDS' };
+const A3 = { azerbaijan: 'AZE', armenia: 'ARM', belarus: 'BLR', georgia: 'GEO', kazakhstan: 'KAZ', kyrgyzstan: 'KGZ', latvia: 'LVA', lithuania: 'LTU', moldova: 'MDA', russia: 'RUS', uzbekistan: 'UZB', ukraine: 'UKR', bulgaria: 'BGR', uk: 'GBR', hungary: 'HUN', germany: 'DEU', greece: 'GRC', denmark: 'DNK', italy: 'ITA', norway: 'NOR', poland: 'POL', slovakia: 'SVK', slovenia: 'SVN', turkey: 'TUR', france: 'FRA', montenegro: 'MNE', australia: 'AUS', china: 'CHN', malaysia: 'MYS', thailand: 'THA', taiwan: 'TWN', fiji: 'FJI', 'south-korea': 'KOR', bolivia: 'BOL', venezuela: 'VEN', guyana: 'GUY', colombia: 'COL', cuba: 'CUB', mexico: 'MEX', nicaragua: 'NIC', chile: 'CHL', algeria: 'DZA', benin: 'BEN', 'burkina-faso': 'BFA', gabon: 'GAB', gambia: 'GMB', guinea: 'GIN', cameroon: 'CMR', kenya: 'KEN', mali: 'MLI', namibia: 'NAM', congo: 'COG', senegal: 'SEN', 'sierra-leone': 'SLE', tanzania: 'TZA', togo: 'TGO', tunisia: 'TUN', uganda: 'UGA', chad: 'TCD', 'south-africa': 'ZAF', 'south-sudan': 'SDS', japan: 'JPN', canada: 'CAN', luxembourg: 'LUX', nigeria: 'NGA', pakistan: 'PAK', kosovo: 'KOS', 'north-macedonia': 'MKD', switzerland: 'CHE', finland: 'FIN', czechia: 'CZE', tajikistan: 'TJK', 'ivory-coast': 'CIV', 'costa-rica': 'CRI', mongolia: 'MNG' };
 const EXTRA = { singapore: [103.82, 1.35] }; // Singapore has no polygon at 110m
 const idByA3 = Object.fromEntries(Object.entries(A3).map(([k, v]) => [v, k]));
 const geoByA3 = Object.fromEntries(window.GEO.map((f) => [f.a, f]));
@@ -75,7 +75,7 @@ const faces = ROWS.map((r) => {
   const [mx, my] = P(ll[0], ll[1]);
   return { r, el, mx, my, x: 0, y: 0, rad: 0, d: 0, lw: r.country.length * 7.4 + 10 };
 });
-console.assert(faces.length === 62 && faces.every((f) => isFinite(f.mx) && isFinite(f.my)), 'every country needs a map anchor');
+console.assert(faces.every((f) => isFinite(f.mx) && isFinite(f.my)), 'every country needs a map anchor');
 
 const view = { k: 1, tx: 0, ty: 0, W: 0, H: 0, moved: false };
 let layoutK = -1, frame = 0;
@@ -287,13 +287,14 @@ function fillCard(r) {
     <img class="cardface" src="faces/l/${esc(r.id)}.webp" alt="${esc(r.who)}" width="128" height="128">
     <div><p class="cardregion">${esc(r.region)}</p><h2 id="cardtitle" style="--len:${Math.max(6, ...r.country.split(/[\s-]/).map((w) => w.length))}">${esc(r.country)}</h2><p class="cardwho"><b>${esc(r.who)}</b>, ${esc(r.post)}</p></div>
   </header>
-  <a class="yt" href="${yt(r)}" target="_blank" rel="noopener"><b>Смотреть обращение на YouTube</b><span>${esc(String(r.min).replace('.', ','))} мин, канал ${esc(r.channel)}</span></a>
+  ${r.yt ? `<a class="yt" href="${yt(r)}" target="_blank" rel="noopener"><b>Смотреть обращение на YouTube</b><span>${esc(String(r.min).replace('.', ','))} мин, канал ${esc(r.channel)}</span></a>`
+    : `<a class="yt read" href="${esc(r.src.url)}" target="_blank" rel="noopener"><b>Читать речь в оригинале</b><span>Источник: ${esc(r.src.name)}</span></a>`}
   <p class="gist">${esc(r.gist)}</p>
   <p class="tone">Тон: ${esc(r.tone)}</p>
   <section><h3>Краткое содержание</h3><p>${esc(r.summary)}</p></section>
   <section><h3>Темы речи</h3><ul class="bars" aria-label="Оценка по темам от 0 до 3">${tops.map(({ t, s }) =>
     `<li class="${t.id === state.t ? 'cur' : ''}"><span class="bn">${esc(t.name)}</span><span class="bar b${s}" aria-hidden="true"><i></i><i></i><i></i></span><span class="bw">${s} - ${WORD[s]}</span></li>`).join('')}</ul>
-    <p class="ai">Оценки ставила нейросеть по расшифровке речи.</p></section>
+    <p class="ai">Оценки ставила нейросеть по ${r.yt ? 'расшифровке' : 'тексту'} речи.</p></section>
   <div class="four">
     <section><h3>Чем хвастается</h3>${list(r.boasts, 'Хвастовства нет.')}</section>
     <section><h3>Что обещает</h3>${list(r.promises, 'Обещаний нет.')}</section>
@@ -301,7 +302,7 @@ function fillCard(r) {
     <section><h3>Кого винит</h3>${list(r.blames, 'Виноватых не назвали.')}</section>
   </div>
   <section><h3>Цитаты</h3>${r.quotes.length ? r.quotes.map((q) =>
-    `<a class="quote" href="${yt(r, q.t)}" target="_blank" rel="noopener"><span class="qt">Открыть ролик на ${mmss(q.t)}</span><q>${esc(q.ru)}</q><span class="orig">${esc(q.orig)}</span></a>`).join('') : '<p class="empty">Цитат не выписали.</p>'}</section>
+    `<a class="quote" href="${r.yt ? yt(r, q.t) : esc(r.src.url)}" target="_blank" rel="noopener"><span class="qt">${!r.yt ? 'Открыть источник' : q.t == null ? 'Открыть ролик' : 'Открыть ролик на ' + mmss(q.t)}</span><q>${esc(q.ru)}</q><span class="orig">${esc(q.orig)}</span></a>`).join('') : '<p class="empty">Цитат не выписали.</p>'}</section>
   <section><h3>Странная деталь</h3>${r.odd ? `<p>${esc(r.odd)}</p>` : '<p class="empty">Ничего странного не заметили.</p>'}</section>
   <section><h3>Оговорки</h3>${r.note ? `<p>${esc(r.note)}</p>` : '<p class="empty">Оговорок нет.</p>'}</section>
   <p class="credit">Фото: ${esc(r.credit.author)}, ${esc(r.credit.license)}${page ? `, <a href="${esc(page)}" target="_blank" rel="noopener">файл на Викискладе</a>` : ''}. <a href="credits.html#${esc(r.id)}">Все авторы фото</a></p>
@@ -323,7 +324,7 @@ function render() {
   const rows = sorted(), key = [t, st.s, st.d, st.q, st.r].join('|');
   const cnt = [0, 0, 0, 0]; ROWS.forEach((r) => cnt[r.topics[t]]++);
   $('#bigtopic').textContent = tn;
-  $('#topicstat').textContent = `Главная тема у ${cnt[3]} из 62, заметный блок у ${cnt[2]}, упомянули ${cnt[1]}, промолчали ${cnt[0]}`;
+  $('#topicstat').textContent = `Главная тема у ${cnt[3]} из ${ROWS.length}, заметный блок у ${cnt[2]}, упомянули ${cnt[1]}, промолчали ${cnt[0]}`;
 
   if (key !== listKey) {
     listKey = key;
@@ -354,7 +355,7 @@ function render() {
       + `<td class="gc">${esc(r.gist)}</td></tr>`).join('')
       : `<tr><td colspan="15" class="none">Никого не нашли. <button type="button" class="linkbtn" data-reset>Сбросить поиск и регион</button></td></tr>`;
   }
-  $('#sortline').innerHTML = `Сортировка ${esc(sortText())}. Показано ${rows.length} из 62.<span class="long"> Нажмите на заголовок столбца, чтобы сортировать по нему, еще раз - в обратную сторону.</span>`;
+  $('#sortline').innerHTML = `Сортировка ${esc(sortText())}. Показано ${rows.length} из ${ROWS.length}.<span class="long"> Нажмите на заголовок столбца, чтобы сортировать по нему, еще раз - в обратную сторону.</span>`;
 
   if (st.c && (!card.open || card.dataset.id !== st.c)) {
     fillCard(byId[st.c]); card.dataset.id = st.c; if (!card.open) card.showModal(); card.scrollTop = 0;
