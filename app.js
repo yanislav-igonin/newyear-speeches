@@ -250,6 +250,7 @@ $('#line').addEventListener('click', () => {
   const toTable = state.v === 'map';
   const src = reduced.matches ? {} : rectsOf(toTable ? '.face:not([hidden]) img' : '#hmbody img');
   go({ v: toTable ? 'table' : 'map' });
+  if (narrow.matches) scrollTo(0, 0);
   if (!toTable) { measure(); paint(); } // place faces now so their rects are final
   fly(src, toTable ? '#hmbody img' : '.face:not([hidden]) img');
 });
@@ -361,7 +362,7 @@ function render() {
     const was = card.dataset.id;
     card.close();
     const back = opener && opener.isConnected && opener.offsetParent ? opener : document.querySelector(`#rows [data-id="${was}"], #hmbody [data-id="${was}"] button`);
-    if (back) back.focus(); opener = null;
+    if (back) back.focus({ preventScroll: narrow.matches }); opener = null;
   }
 }
 document.addEventListener('click', (e) => { if (e.target.closest('[data-reset]')) go({ q: '', r: '' }, false); });

@@ -243,7 +243,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 @media (hover: hover) and (pointer: fine) { .hm thead button:hover { background: rgba(31,31,35,.12); } .hm tbody tr:hover td { filter: brightness(.96); } .hm tbody tr:hover th button { background: rgba(31,31,35,.09); } }
 .hm td { height: 50px; text-align: center; font-size: 17px; font-weight: 700; border-radius: 4px; }
 .hm td.c0 { box-shadow: inset 0 0 0 1px rgba(31,31,35,.12); }
-.hm td.cur { outline: 2px solid var(--ink); outline-offset: -1px; }
+.hm td.cur { box-shadow: inset 0 0 0 2px var(--ink); } /* inside the cell: an outline shows through the sticky header */
 .hm tbody tr { cursor: pointer; }
 .hm tbody th button { display: flex; align-items: center; gap: 10px; width: 270px; padding: 4px 8px; border: 0; border-radius: 8px; background: none; text-align: left; }
 .hm tbody th img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex: none; background: var(--sea); }
@@ -312,23 +312,30 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
   .topics { padding: 0 12px 8px; scrollbar-width: thin; scrollbar-color: rgba(31,31,35,.4) transparent; }
   .zoomed .mapinfo { background: none; padding: 8px 12px 6px; }
   .topics button { min-height: 44px; }
-  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: 56% minmax(0, 1fr); }
+  /* one page scroll: the map goes up and away, the list and the table run full length */
+  html, body { height: auto; }
+  body { display: block; overflow: visible; }
+  main { display: block; }
   .list { border-left: 0; border-top: 1px solid rgba(31,31,35,.2); }
   .listhead { padding: 10px 12px 6px; }
   .listhead h2 { font-size: 17px; margin-bottom: 8px; }
   .listhead .ai { display: block; font-size: 12px; }
   .seg { flex-wrap: nowrap; gap: 5px; }
   .seg button { min-height: 44px; font-size: 13px; padding: 6px 8px; }
-  .rows { padding: 0 4px 12px; }
-  body[data-view="table"] main { grid-template-rows: minmax(0, 1fr); }
+  .rows { padding: 0 4px 24px; overflow: visible; }
+  /* the wide table scrolls with the page in both directions, so its header and first column can stick to the screen */
+  body[data-view="table"] { width: max-content; min-width: 100%; }
+  body[data-view="table"] .top { position: sticky; left: 0; width: 100vw; }
+  .hm-scroll { overflow: visible; }
   .mapview { display: flex; flex-direction: column; }
-  .map { position: relative; inset: auto; flex: 1; min-height: 0; }
+  .map { position: relative; inset: auto; flex: none; height: 42svh; min-height: 240px; }
   .mapinfo { position: static; padding: 8px 12px 6px; max-width: none; }
   .bigtopic, .zoomed .bigtopic { display: none; }
   .brand .long { display: none; }
   .topicstat { display: none; }
-  .legend { gap: 4px 10px; font-size: 12px; margin: 4px 0 0; }
-  .legend li { gap: 5px; }
+  .legend { display: grid; grid-template-columns: max-content max-content; gap: 8px 28px; font-size: 13px; margin: 6px 0 4px; }
+  .legend li { gap: 10px; }
+  .lg { margin: 0 auto; } .legend li { display: grid; grid-template-columns: 26px auto; }
   .lg.s0 { width: 8px; height: 8px; } .lg.s1 { width: 10px; height: 10px; } .lg.s2 { width: 13px; height: 13px; } .lg.s3 { width: 16px; height: 16px; }
   .sortline .long { display: none; }
   .mapinfo .ai { display: none; }
@@ -337,7 +344,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
   .mapinfo { order: 2; }
   .zoom button { font-size: 14px; padding: 6px 10px; }
   .tableview { padding: 0 8px; }
-  .tablehead { gap: 4px 12px; width: calc(100vw - 16px); }
+  .tablehead { gap: 4px 12px; left: 8px; width: calc(100vw - 16px); }
   .sortline { font-size: 14px; line-height: 1.35; }
   .cellkey { font-size: 12px; gap: 4px 10px; }
   .cellkey i { width: 22px; height: 22px; font-size: 12px; }
@@ -391,7 +398,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
     <tbody id="cr"></tbody>
   </table>
 </main>
-<script src="data.js?v=1798799924"></script>
+<script src="data.js?v=1798809883"></script>
 <script>
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   document.getElementById('cr').innerHTML = window.DATA.rows.slice().sort((a, b) => a.country.localeCompare(b.country, 'ru')).map((r) => {
