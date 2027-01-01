@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://speeches.h0b0.dev/sitemap.xml
