@@ -133,11 +133,13 @@ button { cursor: pointer; }
   height: 44px; padding: 0 20px; border: 0; border-radius: 6px; background: var(--act); color: #fff;
   font-size: 16px; font-weight: 600; white-space: nowrap; transition: transform .12s var(--ease);
 }
+.cringe { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; border: 1px solid var(--hot); border-radius: 6px; color: var(--hot); font-weight: 600; white-space: nowrap; text-decoration: none; }
+.tease { display: none; }
 .btn-main:active { transform: scale(.97); }
 
 .topics { display: flex; gap: 5px; align-items: center; padding: 0 20px 12px; overflow-x: auto; flex: none; scrollbar-width: none; }
 .topics-l { color: var(--ink2); font-size: 14px; font-weight: 600; margin-right: 4px; }
-@media (min-width: 760px) { .topics button { font-size: 14px; padding: 8px 9px; } }
+@media (min-width: 1200px) { .topics button { font-size: 14px; padding: 8px 9px; } }
 
 /* ---------- main ---------- */
 main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 380px; }
@@ -298,8 +300,17 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 .orig { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
 .credit { margin: 36px 0 0; font-size: 13px; color: var(--muted); }
 
+/* tablet and small laptop: title on its own line, controls under it */
+@media (min-width: 1200px) and (max-width: 1409px) {
+  .top { flex-wrap: wrap; gap: 10px 12px; }
+  .brand { flex: 0 0 100%; }
+  .brand p { margin-top: 0; }
+  .find { margin: 0 auto 0 0; }
+}
+@media (max-width: 379px) { .listhead .seg { flex-wrap: wrap; } }
+
 /* ---------- phone ---------- */
-@media (max-width: 759px) {
+@media (max-width: 1199px) {
   .top { flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px 8px; }
   .brand { flex: 1; min-width: 0; }
   .brand h1 { font-size: 22px; }
@@ -307,6 +318,8 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
   .brand p { font-size: 13px; line-height: 1.3; margin-top: 2px; }
   .btn-main { font-size: 15px; padding: 0 12px; }
   .find { order: 3; width: 100%; margin: 0; }
+  .cringe { order: 4; width: 100%; }
+  .tease { display: inline; white-space: pre; }
   .find .field:first-child { flex: 1; min-width: 0; }
   .field input { width: 100%; }
   .field select { width: 140px; }
@@ -383,6 +396,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
     <label class="field"><span>Поиск по стране или лидеру</span><input id="q" type="search" placeholder="Кения, Макрон, Си..." autocomplete="off" spellcheck="false"></label>
     <label class="field"><span>Регион</span><select id="r"><option value="">Все регионы</option></select></label>
   </div>
+  <a class="cringe" href="cringe.html">Кринж года<span class="tease">: слитки, овца и пес Рой</span></a>
   <button id="line" class="btn-main" type="button">Выстроить в таблицу</button>
 </header>
 
@@ -445,8 +459,8 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 <dialog id="card" class="card" aria-labelledby="cardtitle"></dialog>
 <div id="flight" class="flight" aria-hidden="true"></div>
 
-<script defer src="data.js?v=1798812614"></script>
+<script defer src="data.js?v=1798832060"></script>
 <script defer src="geo/countries.js"></script>
-<script defer src="app.js?v=1798812614"></script>
+<script defer src="app.js?v=1798832060"></script>
 </body>
 </html>

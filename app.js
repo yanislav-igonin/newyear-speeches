@@ -8,7 +8,7 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':
 const norm = (s) => s.toLowerCase().replace(/\u0451/g, '\u0435');
 const ru = (a, b) => a.country.localeCompare(b.country, 'ru');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const narrow = matchMedia('(max-width: 759px)');
+const narrow = matchMedia('(max-width: 1199px)');
 const face = (r) => 'faces/s/' + r.id + '.webp';
 const yt = (r, t) => 'https://youtu.be/' + encodeURIComponent(r.yt) + (t ? '?t=' + Math.floor(t) : '');
 const mmss = (t) => { t = Math.floor(t); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = String(t % 60).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + s : m + ':' + s; };
