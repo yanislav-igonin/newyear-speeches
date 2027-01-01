@@ -118,7 +118,7 @@ button { cursor: pointer; }
 
 /* ---------- header ---------- */
 .top { display: flex; align-items: flex-end; gap: 24px; padding: 14px 20px 12px; flex: none; }
-.brand h1 { margin: 0; font: 400 36px/1.05 'Ruslan Display', Onest, serif; color: var(--hot); }
+.brand h1 { margin: 0; font: 400 36px/1.4 'Ruslan Display', Onest, serif; margin: -6px 0; color: var(--hot); } /* tall line: Safari cuts the letter tops otherwise */
 .brand p { margin: 4px 0 0; color: var(--ink2); font-size: 15px; }
 .find { display: flex; gap: 10px; margin-left: auto; }
 .field { display: grid; gap: 4px; }
@@ -398,7 +398,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
     <tbody id="cr"></tbody>
   </table>
 </main>
-<script src="data.js?v=1798809883"></script>
+<script src="data.js?v=1798810014"></script>
 <script>
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   document.getElementById('cr').innerHTML = window.DATA.rows.slice().sort((a, b) => a.country.localeCompare(b.country, 'ru')).map((r) => {
